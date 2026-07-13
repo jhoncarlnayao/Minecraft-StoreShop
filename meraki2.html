@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meraki — Minecraft Store</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#0a0a0a;
+    --gray-50:#fafafa;
+    --gray-100:#f5f5f5;
+    --gray-200:#e9e9e9;
+    --gray-300:#d4d4d4;
+    --gray-400:#a3a3a3;
+    --gray-500:#737373;
+    --ink-rgb:10,10,10;
+    --bg-rgb:255,255,255;
+    color-scheme:light;
+  }
+  html.dark{
+    --bg:#0c0c0f;
+    --ink:#f4f4f5;
+    --gray-50:#18181b;
+    --gray-100:#1e1e22;
+    --gray-200:#2a2a30;
+    --gray-300:#3a3a42;
+    --gray-400:#8a8a92;
+    --gray-500:#a0a0a8;
+    --ink-rgb:244,244,245;
+    --bg-rgb:12,12,15;
+    color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Geist',system-ui,sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    background:var(--bg);
+    overflow-x:hidden;
+    transition:background .5s ease, color .5s ease;
+  }
+  h1,h2,h3{font-weight:600; letter-spacing:-0.02em;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  ::selection{background:var(--ink); color:var(--bg);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:6px;height:6px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--gray-300); border-radius:6px;}
+
+  .wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem;}
+  @media (max-width:900px){ .wrap{padding:0 1rem;} }
+
+  .mono{font-family:'Geist Mono',ui-monospace,monospace;}
+  .pixel{font-family:'Geist Mono',ui-monospace,monospace; text-transform:uppercase; letter-spacing:0.02em;}
+  .serif{font-family:'Source Serif 4',Georgia,serif;}
+
+  .micro-label{
+    font-family:'Geist Mono',ui-monospace,monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gray-400);
+  }
+  .section-label{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Geist Mono',ui-monospace,monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--gray-400);
+    margin-bottom:1rem;
+  }
+  .section-label .num{color:var(--gray-400);}
+  .section-label::after{content:''; flex:1; height:1px; background:var(--gray-200);}
+
+  hr.hairline{border:none; border-top:1px solid var(--gray-200); margin:0;}
+
+  /* buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Geist Mono',ui-monospace,monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    background:var(--ink); color:var(--bg);
+    padding:11px 8px 11px 16px;
+    border-radius:100px;
+    transition:opacity .2s ease;
+  }
+  .btn:hover{opacity:0.82;}
+  .btn .arrow-circle{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--bg); color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+    transition:transform .3s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn:hover .arrow-circle{transform:translate(2px,-2px);}
+  .btn-outline{
+    background:transparent; color:var(--ink);
+    border:1px solid var(--gray-300);
+  }
+  .btn-outline .arrow-circle{background:var(--ink); color:var(--bg);}
+
+  .link-arrow{
+    font-family:'Geist Mono',ui-monospace,monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid rgba(var(--ink-rgb),0.25);
+    padding-bottom:2px;
+    transition:border-color .2s ease;
+  }
+  .link-arrow:hover{border-color:rgba(var(--ink-rgb),1);}
+  .link-arrow .g{display:inline-block; transition:transform .25s cubic-bezier(0.16,1,0.3,1);}
+  .link-arrow:hover .g{transform:translate(2px,-2px);}
+
+  .circle-btn{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--gray-200);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+    transition:transform .3s cubic-bezier(0.16,1,0.3,1), background .25s ease, color .25s ease;
+  }
+  .circle-btn:hover{background:var(--ink); color:var(--bg); transform:scale(1.06);}
+
+  /* halftone texture */
+  .halftone{
+    position:absolute; inset:0;
+    background-image:radial-gradient(rgba(var(--ink-rgb),0.9) 1px, transparent 1.2px);
+    background-size:9px 9px;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 30%, black 0%, transparent 65%);
+    mask-image:radial-gradient(ellipse at 70% 30%, black 0%, transparent 65%);
+    pointer-events:none;
+    opacity:0.5;
+  }
+  html.dark .halftone{
+    background-image:radial-gradient(rgba(var(--ink-rgb),0.42) 1px, transparent 1.2px);
+  }
+
+  /* entrance */
+  .reveal{opacity:0; transform:translateY(12px); animation:reveal .7s cubic-bezier(0.16,1,0.3,1) forwards;}
+  @keyframes reveal{to{opacity:1; transform:translateY(0);}}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    position:sticky; top:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 1.5rem;
+    background:rgba(var(--bg-rgb),0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--gray-200);
+  }
+  @media (max-width:900px){ .topbar{padding:16px 1rem;} }
+  .logo{
+    font-family:'Geist Mono',ui-monospace,monospace;
+    font-size:13px; letter-spacing:0.04em; text-transform:lowercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:6px;height:6px;border-radius:50%;background:var(--ink); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+  .top-actions{display:flex; align-items:center; gap:16px;}
+  .theme-toggle{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--gray-200);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .menu-btn{
+    display:flex;align-items:center;gap:8px;
+    background:var(--ink); color:var(--bg);
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:9px 6px 9px 14px; border-radius:100px;
+  }
+  .menu-btn .plus{
+    width:20px;height:20px;border-radius:50%;background:var(--bg); color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:12px;
+    transition:transform .3s ease;
+  }
+  .menu-btn.open .plus{transform:rotate(45deg);}
+
+  /* ===== NAV OVERLAY (full-screen) ===== */
+  .nav-overlay{
+    position:fixed; inset:0; z-index:300;
+    background:var(--ink); color:var(--bg);
+    display:flex; flex-direction:column;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .nav-overlay.open{opacity:1; visibility:visible; pointer-events:auto;}
+  .nav-overlay-top{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.5rem 1.5rem;
+  }
+  @media (max-width:900px){ .nav-overlay-top{padding:1.25rem 1rem;} }
+  .nav-overlay-top .logo{color:var(--bg);}
+  .nav-overlay-top .logo .dot{background:var(--bg);}
+  .nav-close{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--bg); color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    transition:transform .2s ease;
+  }
+  .nav-close:hover{transform:rotate(90deg);}
+  .nav-links{
+    flex:1; display:flex; flex-direction:column; justify-content:center;
+    padding:0 1.5rem; gap:4px;
+  }
+  @media (max-width:900px){ .nav-links{padding:0 1rem;} }
+  .nav-links a{
+    font-size:clamp(28px,6vw,52px);
+    font-weight:500;
+    color:var(--bg);
+    padding:10px 0;
+    display:flex; align-items:center; gap:20px;
+    border-bottom:1px solid rgba(var(--bg-rgb),0.15);
+    transition:color .2s ease, padding-left .2s ease;
+  }
+  .nav-links a:first-child{border-top:1px solid rgba(var(--bg-rgb),0.15);}
+  .nav-links a:hover{color:var(--gray-400); padding-left:16px;}
+  .nav-links a span.num{
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; color:var(--gray-400);
+  }
+  .nav-overlay-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.5rem; border-top:1px solid rgba(var(--bg-rgb),0.15);
+    flex-wrap:wrap; gap:16px;
+  }
+  @media (max-width:900px){ .nav-overlay-bottom{padding:1.25rem 1rem;} }
+  .nav-social{display:flex; gap:24px; font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(var(--bg-rgb),0.6);}
+  .nav-social a:hover{color:var(--bg);}
+  .nav-ip{font-family:'Geist Mono',ui-monospace,monospace; font-size:12px; color:rgba(var(--bg-rgb),0.5);}
+
+  /* ===== HERO ===== */
+  .hero{position:relative; padding:5rem 0 4rem 0; overflow:hidden;}
+  .hero-content{position:relative; z-index:1;}
+  .hero-title{
+    font-family:'Geist Mono',ui-monospace,monospace;
+    text-transform:lowercase;
+    font-size:clamp(2.6rem,7vw,4.5rem);
+    line-height:1;
+    letter-spacing:-0.01em;
+    max-width:640px;
+  }
+  .hero-sub{
+    margin-top:1.5rem; max-width:32rem;
+    font-size:15px; color:var(--gray-500); line-height:1.6;
+  }
+  .hero-actions{display:flex; gap:12px; margin-top:2rem; flex-wrap:wrap;}
+  .hero-ip{
+    margin-top:2.5rem;
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--gray-200); border-radius:100px;
+    padding:8px 16px;
+  }
+  .hero-ip .status-dot{width:6px;height:6px;border-radius:50%; background:var(--ink); animation:pulse 1.8s infinite;}
+
+  /* ===== SECTION SHELL ===== */
+  .section{padding:3.5rem 0;}
+  .section.bordered{border-top:1px solid var(--gray-200);}
+
+  /* what we sell / stat rows */
+  .split-row{display:flex; gap:2.5rem; flex-wrap:wrap;}
+  .split-left{flex:1 1 180px;}
+  .split-right{flex:2 1 380px; max-width:34rem;}
+  .lead-text{font-size:15px; line-height:1.7; color:var(--gray-500);}
+  .stat-rows{margin-top:2rem;}
+  .stat-row{
+    display:grid; grid-template-columns:1fr auto;
+    padding:16px 0; border-bottom:1px solid var(--gray-200);
+    font-size:14px;
+  }
+  .stat-row:first-child{border-top:1px solid var(--gray-200);}
+  .stat-row span:last-child{font-family:'Geist Mono',ui-monospace,monospace; font-size:12px; color:var(--gray-400);}
+
+  /* ===== RANKS GRID ===== */
+  .courses-top{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2rem; flex-wrap:wrap; gap:1.25rem;}
+  .courses-heading{font-size:clamp(1.6rem,3vw,2.1rem); margin-top:0.5rem;}
+  .rank-note{
+    display:flex; align-items:flex-start; gap:10px;
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; line-height:1.6;
+    color:var(--gray-500);
+    background:var(--gray-50); border:1px solid var(--gray-200);
+    border-radius:12px; padding:14px 16px; max-width:260px; margin-top:1.5rem;
+  }
+  .rank-note .icon{
+    width:18px;height:18px;border-radius:50%; background:var(--ink); color:var(--bg);
+    display:flex;align-items:center;justify-content:center; font-size:10px; flex-shrink:0;
+  }
+  .ranks-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1px solid var(--gray-200); border-radius:16px; overflow:hidden;
+  }
+  @media (max-width:820px){ .ranks-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:540px){ .ranks-grid{grid-template-columns:1fr;} }
+  .rank-card{
+    padding:1.75rem 1.25rem;
+    border-right:1px solid var(--gray-200);
+    border-bottom:1px solid var(--gray-200);
+    display:flex; flex-direction:column; gap:14px;
+    cursor:pointer;
+    transition:background .3s ease;
+  }
+  .rank-card:hover{background:var(--gray-50);}
+  .rank-card:nth-child(3n){border-right:none;}
+  @media (max-width:820px){ .rank-card:nth-child(2n){border-right:none;} .rank-card:nth-child(3n){border-right:1px solid var(--gray-200);} }
+  @media (max-width:540px){ .rank-card{border-right:none !important;} }
+  .rank-icon{width:34px;height:34px;}
+  .rank-name{font-size:17px; font-weight:600;}
+  .rank-price{font-family:'Geist Mono',ui-monospace,monospace; font-size:12px; color:var(--gray-400);}
+
+  /* ===== ACCORDION ===== */
+  .accordion-item{border-bottom:1px solid var(--gray-200);}
+  .accordion-item:first-of-type{border-top:1px solid var(--gray-200);}
+  .accordion-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 0; font-size:16px; font-weight:500;
+  }
+  .plus-icon{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--gray-200);
+    display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+    transition:transform .25s ease, background .2s ease, color .2s ease;
+  }
+  .accordion-item.open .plus-icon{transform:rotate(45deg); background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .accordion-body{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .accordion-body p{padding-bottom:22px; max-width:34rem; color:var(--gray-500); font-size:14px; line-height:1.7;}
+
+  /* ===== PRICING ===== */
+  .pricing-grid{display:flex; gap:1.25rem; flex-wrap:wrap;}
+  .price-card{
+    flex:1 1 260px;
+    background:var(--gray-50);
+    border:1px solid var(--gray-200);
+    border-radius:16px;
+    padding:1.75rem;
+    display:flex; flex-direction:column;
+    min-height:320px;
+    transition:box-shadow .35s ease, transform .35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .price-card:hover{box-shadow:0 18px 36px -20px rgba(0,0,0,0.4); transform:translateY(-2px);}
+  .price-card.featured{background:var(--ink); color:var(--bg);}
+  .price-card.featured .price-features li{color:rgba(var(--bg-rgb),0.7); border-color:rgba(var(--bg-rgb),0.15);}
+  .price-card.featured .price-amount{color:var(--bg);}
+  .price-card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.75rem;}
+  .price-card-top h3{font-size:19px;}
+  .badge{
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:9px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:3px 10px; border-radius:100px; border:1px solid rgba(var(--bg-rgb),0.3); color:var(--bg);
+  }
+  .price-features{list-style:none; flex:1;}
+  .price-features li{font-size:13px; padding:10px 0; border-bottom:1px solid var(--gray-200); color:var(--gray-500);}
+  .price-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem;}
+  .price-amount{font-family:'Geist Mono',ui-monospace,monospace; font-size:19px;}
+  .buy-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--bg);
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:10px 6px 10px 14px; border-radius:100px;
+  }
+  .price-card.featured .buy-btn{background:var(--bg); color:var(--ink);}
+  .buy-btn .arrow-circle{width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;}
+  .price-card.featured .buy-btn .arrow-circle{background:var(--ink); color:var(--bg);}
+
+  .trusted-row{
+    display:flex; align-items:center; gap:2.5rem; flex-wrap:wrap;
+    padding-top:2.5rem; margin-top:2.5rem; border-top:1px solid var(--gray-200);
+    color:var(--gray-300); font-weight:600; letter-spacing:0.01em; font-size:14px;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-row{display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;}
+  @media (max-width:720px){ .testimonial-row{grid-template-columns:1fr;} }
+  .testimonial-card{
+    display:flex; gap:1.25rem; align-items:flex-start;
+    border:1px solid var(--gray-200); border-radius:16px; padding:1.5rem;
+  }
+  .testimonial-photo{
+    width:64px;height:80px;border-radius:8px;overflow:hidden;flex-shrink:0;
+    background:var(--gray-100); position:relative;
+  }
+  .testimonial-quote{font-size:15px; line-height:1.6; margin-bottom:1rem;}
+  .testimonial-name{font-size:13px; margin-bottom:14px; color:var(--gray-500);}
+  .testimonials-nav{margin-top:2rem; display:flex; gap:10px;}
+
+  /* ===== FAQ (dark inverted section) ===== */
+  .faq-section{
+    background:var(--ink); color:var(--bg);
+    border-radius:24px;
+    padding:3.5rem 0;
+    margin:3.5rem 1.5rem 0 1.5rem;
+    max-width:56rem;
+    margin-left:auto; margin-right:auto;
+  }
+  @media (max-width:900px){ .faq-section{margin:3.5rem 1rem 0 1rem; border-radius:18px;} }
+  .faq-section .wrap{max-width:100%;}
+  .faq-top{display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap; margin-bottom:2.5rem;}
+  .faq-top h2{color:var(--bg); font-size:clamp(1.5rem,3vw,1.9rem);}
+  .faq-top p{max-width:22rem; color:rgba(var(--bg-rgb),0.6); font-size:14px; line-height:1.7;}
+  .faq-section .accordion-item{border-color:rgba(var(--bg-rgb),0.15);}
+  .faq-section .accordion-item:first-of-type{border-color:rgba(var(--bg-rgb),0.15);}
+  .faq-section .plus-icon{border-color:rgba(var(--bg-rgb),0.3); color:var(--bg);}
+  .faq-section .accordion-item.open .plus-icon{background:var(--bg); color:var(--ink);}
+  .faq-section .accordion-body p{color:rgba(var(--bg-rgb),0.55);}
+  .faq-section .section-label{color:rgba(var(--bg-rgb),0.4);}
+  .faq-section .section-label::after{background:rgba(var(--bg-rgb),0.15);}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--gray-200); padding:3.5rem 0 1.75rem 0; margin-top:3.5rem;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:2.5rem; padding-bottom:2.5rem;}
+  .footer-address{font-size:14px; line-height:1.7; color:var(--gray-500); max-width:16rem;}
+  .footer-cols{display:flex; gap:3.5rem;}
+  .footer-col{display:flex; flex-direction:column; gap:12px; font-size:13px;}
+  .footer-col a{color:var(--gray-500); transition:color .2s ease;}
+  .footer-col a:hover{color:var(--ink);}
+  .footer-wordmark{
+    font-family:'Geist Mono',ui-monospace,monospace;
+    text-transform:lowercase;
+    font-size:clamp(3.2rem,12vw,7rem);
+    line-height:0.85;
+    letter-spacing:-0.02em;
+    padding-top:1.5rem; border-top:1px solid var(--gray-200);
+    color:var(--gray-200);
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:1.5rem; flex-wrap:wrap; gap:12px;
+  }
+  .footer-bottom .micro-label{font-size:10px;}
+
+  /* ===== RANK MODAL ===== */
+  .rank-modal-overlay{
+    position:fixed; inset:0; z-index:400;
+    background:rgba(var(--ink-rgb),0.3);
+    backdrop-filter:blur(14px);
+    display:flex; align-items:center; justify-content:center;
+    padding:1.25rem;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  html.dark .rank-modal-overlay{background:rgba(var(--bg-rgb),0.5);}
+  .rank-modal-overlay.open{opacity:1; visibility:visible; pointer-events:auto;}
+  .rank-modal{
+    background:var(--bg);
+    border:1px solid var(--gray-200);
+    border-radius:16px;
+    max-width:26rem; width:100%;
+    max-height:88vh; overflow-y:auto;
+    padding:1.75rem;
+    box-shadow:0 40px 90px -20px rgba(0,0,0,0.35);
+    transform:scale(0.95); opacity:0;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .rank-modal-overlay.open .rank-modal{transform:scale(1); opacity:1;}
+  .rank-modal-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.25rem;}
+  .rank-modal-title-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .rank-modal-chip{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--ink); color:var(--bg);
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:12px; letter-spacing:0.02em;
+    padding:6px 12px; border-radius:100px;
+  }
+  .rank-modal-duration{
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--gray-500);
+  }
+  .rank-modal-close{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--gray-100); border:1px solid var(--gray-200);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .rank-modal-close:hover{transform:rotate(90deg);}
+  .rank-modal-section-label{
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gray-400); margin-bottom:0.75rem;
+  }
+  .rank-perks-list{list-style:none; border-top:1px solid var(--gray-200);}
+  .rank-perks-list li{
+    display:flex; align-items:baseline; gap:10px;
+    padding:11px 0; border-bottom:1px solid var(--gray-200);
+    font-size:14px;
+  }
+  .rank-perks-list li::before{
+    content:'—'; color:var(--gray-400); flex-shrink:0;
+  }
+  .rank-modal-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--gray-200);
+  }
+  .rank-modal-cost-label{font-family:'Geist Mono',ui-monospace,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:4px;}
+  .rank-modal-cost-val{font-family:'Geist Mono',ui-monospace,monospace; font-size:20px;}
+
+  /* ===== PURCHASE STEPS MODAL ===== */
+  .purchase-steps{list-style:none; border-top:1px solid var(--gray-200);}
+  .purchase-steps li{
+    display:flex; align-items:flex-start; gap:14px;
+    padding:16px 0; border-bottom:1px solid var(--gray-200);
+    font-size:14px; line-height:1.6;
+  }
+  .purchase-steps li .step-num{
+    font-family:'Geist Mono',ui-monospace,monospace; font-size:11px; color:var(--gray-400);
+    flex-shrink:0; padding-top:2px;
+  }
+  .purchase-modal-actions{display:flex; gap:10px; margin-top:1.5rem; flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="logo"><span class="dot"></span>meraki</div>
+  <div class="top-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()"><span>Menu</span><span class="plus">+</span></button>
+  </div>
+</div>
+
+<!-- ===== NAV OVERLAY ===== -->
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay-top">
+    <div class="logo"><span class="dot"></span>meraki</div>
+    <button class="nav-close" onclick="toggleMenu()">&times;</button>
+  </div>
+  <nav class="nav-links">
+    <a href="#ranks" onclick="toggleMenu()"><span class="num">01</span>Ranks</a>
+    <a href="#pricing" onclick="toggleMenu()"><span class="num">02</span>Crate Bundles</a>
+    <a href="#server-info" onclick="toggleMenu()"><span class="num">03</span>Server Info</a>
+    <a href="#faq" onclick="toggleMenu()"><span class="num">04</span>FAQ</a>
+    <a href="#" onclick="toggleMenu()"><span class="num">05</span>Discord</a>
+  </nav>
+  <div class="nav-overlay-bottom">
+    <div class="nav-ip">play.meraki.net</div>
+    <div class="nav-social">
+      <a href="#">Discord</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="halftone"></div>
+  <div class="wrap hero-content">
+    <div class="reveal" style="animation-delay:.05s;">
+      <div class="micro-label">Java &amp; Bedrock &middot; Survival &middot; 24/7</div>
+    </div>
+    <h1 class="hero-title reveal" style="animation-delay:.12s;">gear up.<br>rank up.<br>own the game.</h1>
+    <p class="hero-sub reveal" style="animation-delay:.2s;">No pay-to-win, ever. Everything in the store is cosmetic or convenience — ranks, crate keys and kits designed to support the server without breaking survival balance.</p>
+    <div class="hero-actions reveal" style="animation-delay:.28s;">
+      <a href="#ranks" class="btn"><span>View Ranks</span><span class="arrow-circle">&#8594;</span></a>
+      <a href="#pricing" class="btn btn-outline"><span>Crate Bundles</span><span class="arrow-circle">&#8594;</span></a>
+    </div>
+    <div class="hero-ip reveal" style="animation-delay:.34s;">
+      <span class="status-dot"></span>
+      <span class="mono" style="font-size:12px;">play.meraki.net</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE SELL ===== -->
+<section class="section bordered">
+  <div class="wrap">
+    <div class="section-label"><span class="num">01</span><span>what we sell</span></div>
+    <div class="split-row">
+      <div class="split-left">
+        <p class="lead-text" style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray-400);">Store breakdown</p>
+      </div>
+      <div class="split-right">
+        <p class="lead-text">No pay-to-win, ever. Everything in the store is cosmetic or convenience — ranks, crate keys and kits designed to support the server without breaking survival balance.</p>
+        <div class="stat-rows">
+          <div class="stat-row"><span>Ranks</span><span>45%</span></div>
+          <div class="stat-row"><span>Crate Keys</span><span>35%</span></div>
+          <div class="stat-row"><span>Cosmetics</span><span>20%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RANKS ===== -->
+<section class="section bordered" id="ranks">
+  <div class="wrap">
+    <div class="section-label"><span class="num">02</span><span>featured ranks</span></div>
+    <div class="courses-top">
+      <div>
+        <h2 class="courses-heading">Pick your rank</h2>
+      </div>
+      <a href="#" class="link-arrow"><span>View All</span><span class="g">&#8594;</span></a>
+    </div>
+
+    <div class="ranks-grid">
+      <div class="rank-card" onclick="openRankModal('cratekeys')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Crate Keys</div>
+        <div class="rank-price">50 shards</div>
+      </div>
+      <div class="rank-card" onclick="openRankModal('eunoia')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Eunoia</div>
+        <div class="rank-price">100 shards</div>
+      </div>
+      <div class="rank-card" onclick="openRankModal('ardor')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Ardor</div>
+        <div class="rank-price">200 shards</div>
+      </div>
+      <div class="rank-card" onclick="openRankModal('kairos')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Kairos</div>
+        <div class="rank-price">300 shards</div>
+      </div>
+      <div class="rank-card" onclick="openRankModal('elysian')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Elysian</div>
+        <div class="rank-price">400 shards</div>
+      </div>
+      <div class="rank-card" onclick="openRankModal('zeal')">
+        <svg class="rank-icon" viewBox="0 0 24 24"><path d="M12 2 L20 8 L17 21 L7 21 L4 8 Z" fill="var(--ink)"/><path d="M12 2 L20 8 L12 11 Z" fill="var(--gray-400)"/><path d="M12 2 L4 8 L12 11 Z" fill="var(--gray-300)"/></svg>
+        <div class="rank-name">Zeal</div>
+        <div class="rank-price">500 shards</div>
+      </div>
+    </div>
+
+    <div class="rank-note">
+      <span class="icon">i</span>
+      <span>1 shard = ₱1<br>Orders must be in multiples of 50.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVER INFO ===== -->
+<section class="section bordered" id="server-info">
+  <div class="wrap">
+    <div class="section-label"><span class="num">03</span><span>server info</span></div>
+    <div class="courses-top">
+      <div>
+        <h2 class="courses-heading">Before you buy</h2>
+        <p class="lead-text" style="margin-top:0.75rem; max-width:30rem;">Everything you need to know — how ranks are delivered, how refunds work, and how to join.</p>
+      </div>
+      <a href="#" class="btn btn-outline"><span>Join Discord</span><span class="arrow-circle">&#8594;</span></a>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>How do I join the server?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Add play.meraki.net to your server list on Java Edition 1.20+. Bedrock players can connect through the same address on port 19132.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>How fast is delivery?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Ranks and crate keys are delivered instantly. Log in after checkout and run /store to confirm your purchase landed.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>What's your refund policy?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>All purchases are final once delivered, per our terms of service. If something didn't apply correctly, open a ticket in Discord and our team will fix it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section bordered" id="pricing">
+  <div class="wrap">
+    <div class="section-label"><span class="num">04</span><span>store packages</span></div>
+    <div class="courses-top">
+      <div>
+        <h2 class="courses-heading">Crate Bundles</h2>
+      </div>
+      <a href="#" class="btn"><span>Contact Us</span><span class="arrow-circle">&#8594;</span></a>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-card-top">
+          <h3>Starter Pack</h3>
+          <div class="circle-btn" style="width:34px;height:34px;font-size:13px;">&#8594;</div>
+        </div>
+        <ul class="price-features">
+          <li>3 vote crate keys</li>
+          <li>1,000 in-game coins</li>
+          <li>Starter kit (tools + food)</li>
+          <li>One-time purchase</li>
+        </ul>
+        <div class="price-bottom">
+          <span class="price-amount">$4.99</span>
+          <a href="#" class="buy-btn" onclick="openPurchaseModal(event)"><span>Buy Now</span><span class="arrow-circle">&#8594;</span></a>
+        </div>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-card-top">
+          <h3>Ultimate Bundle</h3>
+          <span class="badge">Best Value</span>
+        </div>
+        <ul class="price-features">
+          <li>10 legendary crate keys</li>
+          <li>10,000 in-game coins</li>
+          <li>Exclusive pet + trail cosmetic</li>
+          <li>One-time purchase</li>
+        </ul>
+        <div class="price-bottom">
+          <span class="price-amount">$24.99</span>
+          <a href="#" class="buy-btn" onclick="openPurchaseModal(event)"><span>Buy Now</span><span class="arrow-circle">&#8594;</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="trusted-row">
+      <span class="micro-label" style="align-self:center;">Featured on</span>
+      <span>Minecraft-Server-List</span>
+      <span>PlanetMinecraft</span>
+      <span>Minecraft-MP</span>
+      <span>TopG Servers</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section bordered">
+  <div class="wrap">
+    <div class="section-label"><span class="num">05</span><span>player reviews</span></div>
+    <h2 class="courses-heading" style="margin-bottom:2rem;">What Players Say</h2>
+
+    <div class="testimonial-row">
+      <div class="testimonial-card">
+        <div class="testimonial-photo">
+          <svg viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <rect width="64" height="80" fill="var(--ink)"/>
+            <rect x="14" y="12" width="36" height="36" fill="var(--gray-300)"/>
+            <rect x="22" y="24" width="8" height="8" fill="var(--ink)"/>
+            <rect x="34" y="24" width="8" height="8" fill="var(--ink)"/>
+          </svg>
+        </div>
+        <div>
+          <p class="testimonial-quote">Bought the MVP rank and it was applied the second I logged back in. Perks are genuinely worth it and nothing feels pay-to-win.</p>
+          <div class="micro-label">Player</div>
+          <div class="testimonial-name">xX_Blockmaster_Xx</div>
+          <div class="micro-label">Purchase</div>
+          <div style="font-size:13px;">MVP Rank</div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-photo">
+          <svg viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+            <rect width="64" height="80" fill="var(--ink)"/>
+            <rect x="14" y="12" width="36" height="36" fill="var(--gray-300)"/>
+            <rect x="22" y="24" width="8" height="8" fill="var(--ink)"/>
+            <rect x="34" y="24" width="8" height="8" fill="var(--ink)"/>
+          </svg>
+        </div>
+        <div>
+          <p class="testimonial-quote">The crate keys from the Ultimate Bundle got me the pet cosmetic I wanted right away. Support answered my ticket in minutes.</p>
+          <div class="micro-label">Player</div>
+          <div class="testimonial-name">CraftyNova</div>
+          <div class="micro-label">Purchase</div>
+          <div style="font-size:13px;">Ultimate Bundle</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-nav">
+      <button class="circle-btn">&#8592;</button>
+      <button class="circle-btn">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section" id="faq">
+  <div class="wrap">
+    <div class="section-label"><span class="num">06</span><span>faq</span></div>
+    <div class="faq-top">
+      <h2>Frequently asked</h2>
+      <p>Common questions about ranks, crates, delivery and how the store supports the server.</p>
+    </div>
+
+    <div class="accordion-item open">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>Is this pay-to-win?</span><span class="plus-icon">&times;</span>
+      </div>
+      <div class="accordion-body" style="max-height:200px;"><p>No. All ranks and store items are cosmetic or quality-of-life — extra homes, kits, particle effects and crate keys. Nothing in the store gives a combat or economy advantage over free players.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>How long does delivery take?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Instantly in almost all cases. Rejoin the server and your rank, coins or items will already be applied.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>Do ranks expire?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>No, all ranks are permanent one-time purchases tied to your Minecraft account.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>Can I upgrade my rank later?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Yes — open a ticket in Discord and we'll credit the difference between your current rank and the one you're upgrading to.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>What payment methods do you accept?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Card, PayPal and most major digital wallets through our secure checkout.</p></div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-head" onclick="toggleAccordion(this)">
+        <span>Where does the money go?</span><span class="plus-icon">+</span>
+      </div>
+      <div class="accordion-body"><p>Directly toward hosting, plugin development and community events — the store is what keeps Meraki online.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-address">
+        play.meraki.net<br>
+        Java &amp; Bedrock crossplay<br>
+        Survival &middot; Semi-Vanilla &middot; 24/7
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <a href="#">Ranks</a>
+          <a href="#">Crate Bundles</a>
+          <a href="#">Rules</a>
+          <a href="#">Support</a>
+        </div>
+        <div class="footer-col">
+          <a href="#">Discord</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark">meraki</div>
+    <div class="footer-bottom">
+      <span class="micro-label">&copy; 2026 Meraki Network</span>
+      <span class="micro-label">Not affiliated with Mojang or Microsoft</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== RANK MODAL ===== -->
+<div class="rank-modal-overlay" id="rankModalOverlay" onclick="closeRankModalOnOverlay(event)">
+  <div class="rank-modal">
+    <div class="rank-modal-top">
+      <div class="rank-modal-title-row">
+        <span class="rank-modal-chip" id="rankModalName">Eunoia</span>
+        <span class="rank-modal-duration" id="rankModalDuration">30 Days</span>
+      </div>
+      <button class="rank-modal-close" onclick="closeRankModal()">&times;</button>
+    </div>
+    <div class="rank-modal-section-label">Perks</div>
+    <ul class="rank-perks-list" id="rankModalPerks"></ul>
+    <div class="rank-modal-bottom">
+      <div>
+        <div class="rank-modal-cost-label">Cost</div>
+        <div class="rank-modal-cost-val mono" id="rankModalCost">100 Shards</div>
+      </div>
+      <a href="#" class="buy-btn" onclick="openPurchaseModal(event)"><span>Buy Now</span><span class="arrow-circle">&#8594;</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOW TO PURCHASE MODAL ===== -->
+<div class="rank-modal-overlay" id="purchaseModalOverlay" onclick="closePurchaseModalOnOverlay(event)">
+  <div class="rank-modal">
+    <div class="rank-modal-top">
+      <div class="rank-modal-title-row">
+        <span class="rank-modal-chip">How to Purchase</span>
+      </div>
+      <button class="rank-modal-close" onclick="closePurchaseModal()">&times;</button>
+    </div>
+    <div class="rank-modal-section-label">Steps</div>
+    <ol class="purchase-steps">
+      <li><span class="step-num">01</span><span>Join our Discord by tapping the button below.</span></li>
+      <li><span class="step-num">02</span><span>Open a ticket in <strong>#create-a-ticket</strong> and click the "Purchase" button.</span></li>
+      <li><span class="step-num">03</span><span>Fill in your Minecraft username and the item you're buying.</span></li>
+      <li><span class="step-num">04</span><span>Send payment using your chosen method — a staff member will confirm and deliver it in-game.</span></li>
+    </ol>
+    <div class="purchase-modal-actions">
+      <a href="#" class="btn"><span>Join Discord</span><span class="arrow-circle">&#8594;</span></a>
+      <button class="btn btn-outline" onclick="closePurchaseModal()"><span>Close</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== theme =====
+  function applyTheme(mode){
+    const root = document.documentElement;
+    if(mode === 'dark'){ root.classList.add('dark'); }
+    else if(mode === 'light'){ root.classList.remove('dark'); }
+    else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.classList.toggle('dark', prefersDark);
+    }
+  }
+  function getStoredTheme(){
+    try{ return localStorage.getItem('meraki-theme') || 'system'; } catch(e){ return 'system'; }
+  }
+  function setStoredTheme(mode){
+    try{ localStorage.setItem('meraki-theme', mode); } catch(e){}
+  }
+  let currentTheme = getStoredTheme();
+  applyTheme(currentTheme);
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const isDark = document.documentElement.classList.contains('dark');
+    currentTheme = isDark ? 'light' : 'dark';
+    setStoredTheme(currentTheme);
+    applyTheme(currentTheme);
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{
+    if(getStoredTheme() === 'system') applyTheme('system');
+  });
+
+  // ===== accordion =====
+  function toggleAccordion(headEl){
+    const item = headEl.parentElement;
+    const body = headEl.nextElementSibling;
+    const plus = headEl.querySelector('.plus-icon');
+    const isOpen = item.classList.contains('open');
+    if(isOpen){
+      item.classList.remove('open');
+      body.style.maxHeight = null;
+      plus.textContent = '+';
+    } else {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      plus.textContent = '\u00D7';
+    }
+  }
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('.accordion-item.open').forEach(item=>{
+      const body = item.querySelector('.accordion-body');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    });
+  });
+
+  // ===== nav overlay =====
+  function toggleMenu(){
+    const overlay = document.getElementById('navOverlay');
+    const btn = document.getElementById('menuBtn');
+    const isOpen = overlay.classList.contains('open');
+    if(isOpen){
+      overlay.classList.remove('open');
+      btn.classList.remove('open');
+      document.body.style.overflow = '';
+    } else {
+      overlay.classList.add('open');
+      btn.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      const overlay = document.getElementById('navOverlay');
+      if(overlay.classList.contains('open')) toggleMenu();
+    }
+  });
+
+  // ===== rank modal =====
+  const rankData = {
+    cratekeys: {
+      name: 'Crate Keys', duration: 'Consumable', cost: '50 Shards',
+      perks: ['5 Legendary Crate Keys','2 Vote Crate Keys','Instant delivery on purchase','Stacks with any existing rank']
+    },
+    eunoia: {
+      name: 'Eunoia', duration: '30 Days', cost: '100 Shards',
+      perks: ['3,000 Claim Blocks','2 PWarps (/pw create)','5 Sethomes (/sethome)','3 Vaults (/pv)','/workbench']
+    },
+    ardor: {
+      name: 'Ardor', duration: '30 Days', cost: '200 Shards',
+      perks: ['6,000 Claim Blocks','4 PWarps (/pw create)','8 Sethomes (/sethome)','5 Vaults (/pv)','/workbench, /craft','Colored name tag in chat']
+    },
+    kairos: {
+      name: 'Kairos', duration: '30 Days', cost: '300 Shards',
+      perks: ['10,000 Claim Blocks','6 PWarps (/pw create)','12 Sethomes (/sethome)','7 Vaults (/pv)','/workbench, /craft, /heal (1/day)','Exclusive particle trail']
+    },
+    elysian: {
+      name: 'Elysian', duration: 'Permanent', cost: '400 Shards',
+      perks: ['20,000 Claim Blocks','10 PWarps (/pw create)','16 Sethomes (/sethome)','10 Vaults (/pv)','/workbench, /craft, /heal (2/day)','Exclusive pet cosmetic','Priority queue on join']
+    },
+    zeal: {
+      name: 'Zeal', duration: 'Permanent', cost: '500 Shards',
+      perks: ['Unlimited Claim Blocks','Unlimited PWarps (/pw create)','20 Sethomes (/sethome)','15 Vaults (/pv)','/workbench, /craft, /heal (3/day)','Exclusive pet + trail cosmetic','Priority queue + reserved slot','Early access to new crates']
+    }
+  };
+
+  function openRankModal(rank){
+    const data = rankData[rank];
+    if(!data) return;
+    document.getElementById('rankModalName').textContent = data.name;
+    document.getElementById('rankModalDuration').textContent = data.duration;
+    document.getElementById('rankModalCost').textContent = data.cost;
+    const list = document.getElementById('rankModalPerks');
+    list.innerHTML = '';
+    data.perks.forEach(p=>{
+      const li = document.createElement('li');
+      li.textContent = p;
+      list.appendChild(li);
+    });
+    const overlay = document.getElementById('rankModalOverlay');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRankModal(){
+    document.getElementById('rankModalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeRankModalOnOverlay(e){
+    if(e.target.id === 'rankModalOverlay') closeRankModal();
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      const rankOverlay = document.getElementById('rankModalOverlay');
+      if(rankOverlay.classList.contains('open')) closeRankModal();
+    }
+  });
+
+  // ===== how to purchase modal =====
+  function openPurchaseModal(e){
+    if(e) e.preventDefault();
+    closeRankModal();
+    const overlay = document.getElementById('purchaseModalOverlay');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePurchaseModal(){
+    document.getElementById('purchaseModalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closePurchaseModalOnOverlay(e){
+    if(e.target.id === 'purchaseModalOverlay') closePurchaseModal();
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      const purchaseOverlay = document.getElementById('purchaseModalOverlay');
+      if(purchaseOverlay.classList.contains('open')) closePurchaseModal();
+    }
+  });
+</script>
+
+</body>
+</html>
